@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="HAF algorithm: specific surface area of mesoporous materials with curved surfaces from the desorption isotherm, based on the Alinaghipour-Falamaki theory of adsorption.">
+  <title>HAF Algorithm</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231c3466'/%3E%3Cpath d='M6 11 Q16 27 26 11' stroke='%2378a6e0' stroke-width='2.5' fill='none'/%3E%3Ccircle cx='10' cy='15' r='2.6' fill='%23c4473c'/%3E%3Ccircle cx='16' cy='18' r='2.6' fill='%23c4473c'/%3E%3Ccircle cx='22' cy='15' r='2.6' fill='%23c4473c'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <p class="eyebrow">Alinaghipour&ndash;Falamaki theory of adsorption</p>
+      <h1>HAF algorithm</h1>
+      <p class="lede">A methodology to calculate the specific surface area of mesoporous materials with curved surfaces, based on the Alinaghipour&ndash;Falamaki theory of adsorption. It only requires the desorption isotherm of the sample and is fully independent of the BET theory.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ======================= Upload ======================= -->
+    <section class="section" aria-labelledby="upload-title">
+      <h2 id="upload-title">Upload the desorption isotherm</h2>
+      <div class="upload-grid">
+        <label id="dropzone" class="dropzone" for="file-input">
+          <input id="file-input" type="file" accept=".xlsx,.csv,.txt,.tsv" class="visually-hidden">
+          <svg class="dz-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 31V11m0 0-8 8m8-8 8 8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 30v6a3 3 0 0 0 3 3h22a3 3 0 0 0 3-3v-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+          <span class="dz-main">Drop your Excel file here, or <span class="link-like">browse</span></span>
+          <span class="dz-sub">.xlsx, .csv or .txt &middot; processed only in your browser</span>
+        </label>
+
+        <div class="format">
+          <h3>File format</h3>
+          <div class="cols">
+            <div><span class="colname">Column A</span>Relative pressure <i>P</i>/<i>P</i><sub>0</sub></div>
+            <div><span class="colname">Column B</span>Adsorbed volume (cm<sup>3</sup>/g STP)</div>
+          </div>
+          <p>Use the <strong>desorption</strong> branch of the N<sub>2</sub> isotherm at 77&nbsp;K. Include at least one point with <i>P</i>/<i>P</i><sub>0</sub>&nbsp;&lt;&nbsp;0.08, one between 0.08 and 0.16, and one at or above 0.965. A header row is fine.</p>
+          <div class="actions">
+            <a class="btn" href="assets/test.xlsx" download="test.xlsx">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0-4-4m4 4 4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Download test.xlsx
+            </a>
+            <button id="example-btn" type="button" class="text-btn">or try it with an example isotherm</button>
+          </div>
+        </div>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- ======================= Results ======================= -->
+    <section class="section" aria-labelledby="results-title">
+      <h2 id="results-title">Results</h2>
+      <p id="results-empty" class="empty">Upload a desorption isotherm to see the specific surface area, the <i>C</i> parameter and the regression used to calculate it.</p>
+
+      <div id="results" class="scenarios" hidden>
+        <article class="panel">
+          <header class="panel-head">
+            <h3>Concave surface <span class="tag">original methodology</span></h3>
+            <p class="hint">Porous materials, e.g. SBA-15, KIT-6, MCM-48</p>
+          </header>
+          <dl class="metrics">
+            <div class="metric primary"><dt>Specific Surface Area</dt><dd><span id="cc-ssa">&ndash;</span><span class="unit">m<sup>2</sup>/g</span></dd></div>
+            <div class="metric"><dt><i>C</i></dt><dd id="cc-c">&ndash;</dd></div>
+            <div class="metric"><dt><i>R</i><sup>2</sup> of <i>C</i> regression</dt><dd id="cc-r2">&ndash;</dd></div>
+          </dl>
+          <figure class="plot">
+            <div id="cc-plot" class="plot-box"></div>
+            <figcaption id="cc-cap"></figcaption>
+          </figure>
+        </article>
+
+        <article class="panel">
+          <header class="panel-head">
+            <h3>Convex surface</h3>
+            <p class="hint">Dense particles, e.g. spherical or rod-like</p>
+          </header>
+          <dl class="metrics">
+            <div class="metric primary"><dt>Specific Surface Area</dt><dd><span id="cv-ssa">&ndash;</span><span class="unit">m<sup>2</sup>/g</span></dd></div>
+            <div class="metric"><dt><i>C</i></dt><dd id="cv-c">&ndash;</dd></div>
+            <div class="metric"><dt><i>R</i><sup>2</sup> of <i>C</i> regression</dt><dd id="cv-r2">&ndash;</dd></div>
+          </dl>
+          <figure class="plot">
+            <div id="cv-plot" class="plot-box"></div>
+            <figcaption id="cv-cap"></figcaption>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================= Methodology ======================= -->
+    <section class="section" aria-labelledby="method-title">
+      <h2 id="method-title">Methodology</h2>
+      <div class="method-grid">
+        <div class="method-text">
+          <p>HAF-BET couples the Alinaghipour&ndash;Falamaki (AF) theory with a modified Barrett&ndash;Joyner&ndash;Halenda (BJH) model. First, the desorption isotherm is deconvoluted over hypothetical pore radii (1&ndash;25&nbsp;nm) with the BJH method. The actual value of the BJH parameter <i>c</i> is used at every step. This gives the volume, the surface area and an individual desorption isotherm for every pore. The surface energy parameter <i>C</i> comes from a linear regression at low relative pressure (<i>x</i>&nbsp;&lt;&nbsp;0.16), using the range with the highest <i>R</i><sup>2</sup>. Finally, the AF equation is applied to the isotherm of each pore, and the specific surface areas of all pores are added together.</p>
+
+        </div>
+
+        <figure class="abstract">
+          <img src="assets/graphical-abstract.png" width="1600" height="863" alt="Comparison of the BET and HAF methods: the nitrogen isotherm's desorption branch is analysed with the HAF method on a curved surface, and the adsorption branch with BET on a flat surface. HAF gives a specific surface area 28 to 34 percent lower and a C value 56 percent lower than BET.">
+          <figcaption>Comparison of the BET and HAF methods</figcaption>
+        </figure>
+      </div>
+
+      <h3 class="eq-title">The AF equation for the two surface curvatures</h3>
+      <div class="equations">
+          <div class="equation">
+            <span class="eq-label">Concave surface</span>
+            <math display="block">
+              <mrow>
+                <mi>V</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>S</mi>
+                <mrow>
+                  <mo>[</mo>
+                  <mfrac>
+                    <mrow displaystyle="true">
+                      <mi>C</mi>
+                      <munderover><mo>&#x2211;</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover>
+                      <mfrac>
+                        <mrow><mn>2</mn><mi>i</mi><mi>a</mi><mi>R</mi><mo>&#x2212;</mo><msup><mi>i</mi><mn>2</mn></msup><msup><mi>a</mi><mn>2</mn></msup></mrow>
+                        <mrow><mi>R</mi><mo>&#x2212;</mo><mi>i</mi><mi>a</mi></mrow>
+                      </mfrac>
+                      <msup><mi>x</mi><mi>i</mi></msup>
+                    </mrow>
+                    <mrow displaystyle="true">
+                      <mn>2</mn>
+                      <mrow>
+                        <mo>(</mo><mn>1</mn><mo>+</mo><mi>C</mi>
+                        <munderover><mo>&#x2211;</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover>
+                        <mfrac><mi>R</mi><mrow><mi>R</mi><mo>&#x2212;</mo><mi>i</mi><mi>a</mi></mrow></mfrac>
+                        <msup><mi>x</mi><mi>i</mi></msup>
+                        <mo>)</mo>
+                      </mrow>
+                    </mrow>
+                  </mfrac>
+                  <mo>]</mo>
+                </mrow>
+              </mrow>
+            </math>
+          </div>
+
+          <div class="equation">
+            <span class="eq-label">Convex surface</span>
+            <math display="block">
+              <mrow>
+                <mi>V</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>S</mi>
+                <mrow>
+                  <mo>[</mo>
+                  <mfrac>
+                    <mrow displaystyle="true">
+                      <mi>C</mi>
+                      <munderover><mo>&#x2211;</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover>
+                      <mfrac>
+                        <mrow><mn>2</mn><mi>i</mi><mi>a</mi><mi>R</mi><mo>+</mo><msup><mi>i</mi><mn>2</mn></msup><msup><mi>a</mi><mn>2</mn></msup></mrow>
+                        <mrow><mi>R</mi><mo>+</mo><mi>i</mi><mi>a</mi></mrow>
+                      </mfrac>
+                      <msup><mi>x</mi><mi>i</mi></msup>
+                    </mrow>
+                    <mrow displaystyle="true">
+                      <mn>2</mn>
+                      <mrow>
+                        <mo>(</mo><mn>1</mn><mo>+</mo><mi>C</mi>
+                        <munderover><mo>&#x2211;</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover>
+                        <mfrac><mi>R</mi><mrow><mi>R</mi><mo>+</mo><mi>i</mi><mi>a</mi></mrow></mfrac>
+                        <msup><mi>x</mi><mi>i</mi></msup>
+                        <mo>)</mo>
+                      </mrow>
+                    </mrow>
+                  </mfrac>
+                  <mo>]</mo>
+                </mrow>
+              </mrow>
+            </math>
+          </div>
+      </div>
+
+          <dl class="symbols">
+            <div><dt><i>S</i></dt><dd>specific surface area</dd></div>
+            <div><dt><i>C</i></dt><dd>adsorption energy parameter</dd></div>
+            <div><dt><i>n</i></dt><dd>number of adsorbed layers</dd></div>
+            <div><dt><i>a</i></dt><dd>kinetic diameter of the adsorbate (N<sub>2</sub>: 0.364&nbsp;nm)</dd></div>
+            <div><dt><i>R</i></dt><dd>pore radius (radius of surface curvature)</dd></div>
+            <div><dt><i>x</i></dt><dd>relative pressure <i>P</i>/<i>P</i><sub>0</sub></dd></div>
+          </dl>
+
+          <p class="cite">Adsorbate: N<sub>2</sub> at 77&nbsp;K. Based on K. Hanifi and C. Falamaki, &ldquo;Application of the Alinaghipour&ndash;Falamaki Theory to Mesoporous Materials: Algorithm and Computational Code&rdquo;, <i>Langmuir</i>. <a href="https://doi.org/10.1021/acs.langmuir.5c05120" rel="noopener noreferrer">doi:10.1021/acs.langmuir.5c05120</a> &middot; <a href="https://github.com/kiarash-hanifi/HAF-BET" rel="noopener noreferrer">Source code</a></p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="container">Calculations run entirely in your browser. Your file is never uploaded anywhere.</div>
+  </footer>
+
+  <script src="js/haf-bet.js"></script>
+  <script src="js/file-reader.js"></script>
+  <script src="js/plot.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

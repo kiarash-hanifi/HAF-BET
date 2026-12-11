@@ -16,34 +16,38 @@ Outputs: specific surface area (SSA), surface energy parameter (C)
 
 ## **How to Run**
 
-1. **Prepare the Desorption Isotherm Data**  
-   Obtain a **real desorption isotherm** of a mesoporous material.  
-   Your data must include:  
-   - at least **one pressure ratio** (`P/P₀`) **below 0.08**,  
-   - at least one **within 0.08–0.16**, and  
-   - at least one **above 0.965**.  
+1. **Prepare the Desorption Isotherm Data**
+   Obtain a **real desorption isotherm** of a mesoporous material.
+   Your data must include:
+   - at least **one pressure ratio** (`P/P₀`) **below 0.08**,
+   - at least one **within 0.08–0.16**, and
+   - at least one **above 0.965**.
 
-2. **Format the Data**  
-   Save the desorption isotherm data in an Excel file named **`Isotherm.xlsx`**.  
-   - You can use the provided **`Isotherm.xlsx`** file as a **template**.  
-   - The file should contain two columns:  
-     **(1)** relative pressure (`P/P₀`), and **(2)** adsorbed volume (cm³/g).  
+2. **Put the Data in an Excel File**
+   Use two columns: **(A)** relative pressure (`P/P₀`) and **(B)** adsorbed volume (cm³/g).
+   A header row is allowed. You can download **`test.xlsx`** from the website as a template.
 
-3. **Select the Appropriate Code**  
-   - For **porous materials** with **concave curvature** (e.g., *SBA-15*, *KIT-6*, *MCM-48*), use  
-     **`HAF_BET_main_code.m`**.  
-   - For **dense materials** with **convex curvature** (e.g., *spherical* or *rod-like* particles), use  
-     **`HAF_BET_convex_version.m`**.  
+3. **Open the Online Calculator**
+   👉 **[https://kiarash-hanifi.github.io/HAF-BET/](https://kiarash-hanifi.github.io/HAF-BET/)**
 
-4. **Place Files Correctly**  
-   Inside the **`Codes`** folder, navigate to either the **`MATLAB`** or **`Octave`** subfolder (depending on your software) and download the `.m` code file.  
-   Save your **`Isotherm.xlsx`** file **in the same directory** as the selected `.m` code file.  
+4. **Drag and Drop Your File**
+   Drop your Excel file onto the upload box (or click *browse*). That's it: there is no need to rename the file, install anything, or run any code.
 
-5. **Run the Code**  
-   - Open the desired version of the code in **MATLAB** or **GNU Octave**.  
-   - Execute the script.  
-   - The code will automatically read the input file, process the data, and output the **HAF-BET specific surface area (SSA)** and **surface energy parameter (C)**.
+5. **Read the Results**
+   The calculator shows the **specific surface area (SSA)**, the **surface energy parameter (C)** and the **R²** of the C regression, together with the regression plot, for both surface types:
+   - **Concave** curvature: porous materials (e.g., *SBA-15*, *KIT-6*, *MCM-48*).
+   - **Convex** curvature: dense materials (e.g., *spherical* or *rod-like* particles).
 
+   All calculations run in your browser; your data is never uploaded to a server.
+
+<details>
+<summary><b>Prefer to run the MATLAB / GNU Octave code instead?</b></summary>
+
+1. Save your data as **`Isotherm.xlsx`** (the provided file can be used as a template).
+2. From the **`Codes`** folder, open the **`MATLAB`** or **`Octave`** subfolder and download **`HAF_BET_main_code.m`** (concave) or **`HAF_BET_convex_version.m`** (convex).
+3. Put **`Isotherm.xlsx`** in the same folder as the `.m` file and run the script. It prints the SSA and C.
+
+</details>
 
 ## **Notes**
 Please note that the code is based on using Nitrogen as an adsorbate at 77 K, and the physical properties of Nitrogen are specified at the beginning of the code. If any other gas is used, such as argon, the physical properties and temperature should be tailored to the experimental conditions of the isotherm derivation.

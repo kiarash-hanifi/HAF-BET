@@ -35,7 +35,7 @@ Outputs: specific surface area (SSA), surface energy parameter (C)
 
 5. **Read the Results**
    The calculator shows the **specific surface area (SSA)**, the **surface energy parameter (C)** and the **R²** of the C regression, together with the regression plot, for both surface types:
-   - **Concave** curvature: porous materials (e.g., *SBA-15*, *KIT-6*, *MCM-48*).
+   - **Concave** curvature: porous materials (e.g., *SBA-15*, *KIT-6*, *MCM-41*).
    - **Convex** curvature: dense materials (e.g., *spherical* or *rod-like* particles).
 
    All calculations run in your browser; your data is never uploaded to a server.

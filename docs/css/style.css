@@ -23,6 +23,10 @@
   --hero-text: #f3f5fa;
   --hero-muted: #c3cde0;
   --grid: #ecebe6;
+  --ml1: #b5413a;
+  --ml2: #cb6a60;
+  --ml3: #dc958c;
+  --ml4: #eabdb7;
   --radius: 10px;
   --sans: Lato, Helvetica, Arial, Verdana, sans-serif;
   color-scheme: light;
@@ -47,6 +51,10 @@
     --hero-text: #eef2f9;
     --hero-muted: #a9b6cf;
     --grid: #232c3c;
+    --ml1: #e3867c;
+    --ml2: #c9675d;
+    --ml3: #a3534b;
+    --ml4: #7a433e;
     color-scheme: dark;
   }
 }
@@ -268,6 +276,24 @@ h3 { margin: 0; font-size: 1.05rem; }
 .chart .legend { font-size: 12px; fill: var(--text); }
 .chart .legend-bg { fill: var(--surface); stroke: var(--border); }
 
+/* ---------------- Concave or convex? ---------------- */
+.curv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.curv { display: flex; flex-direction: column; }
+.curv h3 { font-size: 1.2rem; margin-bottom: 8px; }
+.curv p { margin: 0; color: var(--muted); }
+.curv-fig { margin: 0; margin-top: auto; padding-top: 14px; }
+.curv-fig svg { display: block; width: 100%; max-width: 220px; height: auto; margin: 0 auto; }
+.curv-fig figcaption { margin-top: 4px; color: var(--muted); font-size: 0.85rem; text-align: center; }
+.curv-fig .solid { fill: var(--bg); stroke: var(--muted); stroke-width: 1.4; stroke-linejoin: round; }
+.curv-fig .radius { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 3; }
+.curv-fig .centre { fill: var(--text); }
+.curv-fig .ml1 circle { fill: var(--ml1); }
+.curv-fig .ml2 circle { fill: var(--ml2); }
+.curv-fig .ml3 circle { fill: var(--ml3); }
+.curv-fig .ml4 circle { fill: var(--ml4); }
+.curv-fig .fig-label { fill: var(--text); font-family: var(--sans); font-style: italic; font-size: 10.5px; }
+.curv-fig .fig-note { fill: var(--muted); font-family: var(--sans); font-size: 8.5px; letter-spacing: 0.04em; }
+
 /* ---------------- Methodology ---------------- */
 .method-grid {
   display: grid;
@@ -332,7 +358,7 @@ math[display="block"] { margin: 6px 0; font-size: 1.12rem; }
 
 /* ---------------- Responsive ---------------- */
 @media (max-width: 1080px) {
-  .scenarios, .method-grid { grid-template-columns: 1fr; }
+  .scenarios, .method-grid, .curv-grid { grid-template-columns: 1fr; }
   .abstract { max-width: 760px; }
 }
 @media (max-width: 900px) {

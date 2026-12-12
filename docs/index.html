@@ -59,7 +59,6 @@
         <article class="panel">
           <header class="panel-head">
             <h3>Concave surface <span class="tag">original methodology</span></h3>
-            <p class="hint">Porous materials, e.g. SBA-15, KIT-6, MCM-48</p>
           </header>
           <dl class="metrics">
             <div class="metric primary"><dt>Specific Surface Area</dt><dd><span id="cc-ssa">&ndash;</span><span class="unit">m<sup>2</sup>/g</span></dd></div>
@@ -75,7 +74,6 @@
         <article class="panel">
           <header class="panel-head">
             <h3>Convex surface</h3>
-            <p class="hint">Dense particles, e.g. spherical or rod-like</p>
           </header>
           <dl class="metrics">
             <div class="metric primary"><dt>Specific Surface Area</dt><dd><span id="cv-ssa">&ndash;</span><span class="unit">m<sup>2</sup>/g</span></dd></div>
@@ -90,9 +88,55 @@
       </div>
     </section>
 
-    <!-- ======================= Methodology ======================= -->
+    <!-- ======================= Concave or convex? ======================= -->
+    <section class="section" aria-labelledby="curv-title">
+      <h2 id="curv-title">Concave or convex?</h2>
+      <div class="curv-grid">
+        <article class="panel curv">
+          <h3>Concave surface</h3>
+          <p>Materials whose surface area lies on the inner walls of their pores, such as cylindrical or spherical pores. The internal pore surface is predominantly concave (SBA-15, MCM-41, SBA-16, KIT-6, etc.).</p>
+          <figure class="curv-fig">
+            <!-- Multilayer adsorption inside a pore of radius R (after the AF theory paper):
+                 each layer holds fewer molecules than the one below it (8, 6, 4). -->
+            <svg viewBox="-77 -16 154 91" role="img" aria-label="Adsorbed layers on the concave wall of a pore of radius R; each successive layer holds fewer molecules.">
+            <path class="solid" d="M41 28.7 A50 50 0 0 1 -41 28.7 L-48.3 33.8 A59 59 0 0 0 48.3 33.8 Z"/>
+            <line class="radius" x1="0" y1="0" x2="41" y2="28.7"/><line class="radius" x1="0" y1="0" x2="-41" y2="28.7"/>
+            <g class="ml ml1"><circle cx="33.3" cy="29.7" r="4.6"/><circle cx="25.3" cy="36.7" r="4.6"/><circle cx="15.8" cy="41.7" r="4.6"/><circle cx="5.4" cy="44.3" r="4.6"/><circle cx="-5.4" cy="44.3" r="4.6"/><circle cx="-15.8" cy="41.7" r="4.6"/><circle cx="-25.3" cy="36.7" r="4.6"/><circle cx="-33.3" cy="29.7" r="4.6"/></g>
+            <g class="ml ml2"><circle cx="24.9" cy="23.7" r="4.6"/><circle cx="16" cy="30.4" r="4.6"/><circle cx="5.5" cy="34" r="4.6"/><circle cx="-5.5" cy="34" r="4.6"/><circle cx="-16" cy="30.4" r="4.6"/><circle cx="-24.9" cy="23.7" r="4.6"/></g>
+            <g class="ml ml3"><circle cx="16.4" cy="17.8" r="4.6"/><circle cx="5.9" cy="23.5" r="4.6"/><circle cx="-5.9" cy="23.5" r="4.6"/><circle cx="-16.4" cy="17.8" r="4.6"/></g>
+            <circle class="centre" cx="0" cy="0" r="2.2"/>
+            <text class="fig-label" x="0" y="-6" text-anchor="middle">O</text>
+            <text class="fig-label" x="-28.5" y="12.3" text-anchor="middle">R</text>
+            <text class="fig-note" x="0" y="71" text-anchor="middle">pore wall</text>
+            </svg>
+            <figcaption>Adsorbed layers inside a pore: each layer is shorter than the one before.</figcaption>
+          </figure>
+        </article>
+
+        <article class="panel curv">
+          <h3>Convex surface</h3>
+          <p>Materials whose surface is predominantly convex, such as dense, non-porous particles (spherical particles, rod-like particles, etc.).</p>
+          <figure class="curv-fig">
+            <!-- Multilayer adsorption on a particle of radius R: each layer holds more molecules (10, 12, 14). -->
+            <svg viewBox="-77 -84 154 110" role="img" aria-label="Adsorbed layers on the convex surface of a particle of radius R; each successive layer holds more molecules.">
+            <path class="solid" d="M0 0 L-41 -28.7 A50 50 0 0 1 41 -28.7 Z"/>
+            <g class="ml ml1"><circle cx="-42.2" cy="-35.9" r="4.6"/><circle cx="-34.6" cy="-43.3" r="4.6"/><circle cx="-25.6" cy="-49.1" r="4.6"/><circle cx="-15.8" cy="-53.1" r="4.6"/><circle cx="-5.3" cy="-55.1" r="4.6"/><circle cx="5.3" cy="-55.1" r="4.6"/><circle cx="15.8" cy="-53.1" r="4.6"/><circle cx="25.6" cy="-49.1" r="4.6"/><circle cx="34.6" cy="-43.3" r="4.6"/><circle cx="42.2" cy="-35.9" r="4.6"/></g>
+            <g class="ml ml2"><circle cx="-50.6" cy="-41.8" r="4.6"/><circle cx="-43.3" cy="-49.3" r="4.6"/><circle cx="-34.9" cy="-55.6" r="4.6"/><circle cx="-25.6" cy="-60.4" r="4.6"/><circle cx="-15.6" cy="-63.7" r="4.6"/><circle cx="-5.2" cy="-65.4" r="4.6"/><circle cx="5.2" cy="-65.4" r="4.6"/><circle cx="15.6" cy="-63.7" r="4.6"/><circle cx="25.6" cy="-60.4" r="4.6"/><circle cx="34.9" cy="-55.6" r="4.6"/><circle cx="43.3" cy="-49.3" r="4.6"/><circle cx="50.6" cy="-41.8" r="4.6"/></g>
+            <g class="ml ml3"><circle cx="-59" cy="-47.6" r="4.6"/><circle cx="-51.9" cy="-55.2" r="4.6"/><circle cx="-43.9" cy="-61.8" r="4.6"/><circle cx="-35" cy="-67.2" r="4.6"/><circle cx="-25.5" cy="-71.4" r="4.6"/><circle cx="-15.5" cy="-74.2" r="4.6"/><circle cx="-5.2" cy="-75.6" r="4.6"/><circle cx="5.2" cy="-75.6" r="4.6"/><circle cx="15.5" cy="-74.2" r="4.6"/><circle cx="25.5" cy="-71.4" r="4.6"/><circle cx="35" cy="-67.2" r="4.6"/><circle cx="43.9" cy="-61.8" r="4.6"/><circle cx="51.9" cy="-55.2" r="4.6"/><circle cx="59" cy="-47.6" r="4.6"/></g>
+            <circle class="centre" cx="0" cy="0" r="2.2"/>
+            <text class="fig-label" x="6" y="10">O</text>
+            <text class="fig-note" x="0" y="23" text-anchor="middle">particle</text>
+            <text class="fig-label" x="-28.5" y="-7.5" text-anchor="middle">R</text>
+            </svg>
+            <figcaption>Adsorbed layers on a particle: each layer is longer than the one before.</figcaption>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================= Theory ======================= -->
     <section class="section" aria-labelledby="method-title">
-      <h2 id="method-title">Methodology</h2>
+      <h2 id="method-title">Theory</h2>
       <div class="method-grid">
         <div class="method-text">
           <p>HAF-BET couples the Alinaghipour&ndash;Falamaki (AF) theory with a modified Barrett&ndash;Joyner&ndash;Halenda (BJH) model. First, the desorption isotherm is deconvoluted over hypothetical pore radii (1&ndash;25&nbsp;nm) with the BJH method. The actual value of the BJH parameter <i>c</i> is used at every step. This gives the volume, the surface area and an individual desorption isotherm for every pore. The surface energy parameter <i>C</i> comes from a linear regression at low relative pressure (<i>x</i>&nbsp;&lt;&nbsp;0.16), using the range with the highest <i>R</i><sup>2</sup>. Finally, the AF equation is applied to the isotherm of each pore, and the specific surface areas of all pores are added together.</p>
